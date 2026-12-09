@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Sand Calculator</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  padding: 20px;
+}
+.container {
+  max-width: 450px;
+  margin: auto;
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+}
+h2 {
+  text-align: center;
+  color: #1e3a5f;
+}
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  background: #166534;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+}
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #dcfce7;
+  border-radius: 8px;
+  display: none;
+}
+.value {
+  font-size: 25px;
+  font-weight: bold;
+  color: #166534;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Fresh Sand Calculator</h2>
+  <p>Perhitungan kebutuhan pasir baru untuk produksi mould.</p>
+
+  <label>Jumlah Mould</label>
+  <input type="number" id="mould" min="1" placeholder="Contoh: 100">
+
+  <label>Fresh Sand per Mould (kg)</label>
+  <input type="number" id="sand" min="0" step="any" placeholder="Contoh: 5">
+
+  <button onclick="calculate()">Hitung Kebutuhan Pasir</button>
+
+  <div class="result" id="result">
+    <p>Total Fresh Sand:</p>
+    <div class="value" id="kgResult">0 kg</div>
+    <p id="tonResult">0 ton</p>
+  </div>
+</div>
+
+<script>
+function calculate() {
+  const mould = Number(document.getElementById("mould").value);
+  const sand = Number(document.getElementById("sand").value);
+
+  if (!Number.isInteger(mould) || mould <= 0 ||
+      document.getElementById("sand").value === "" ||
+      !Number.isFinite(sand) || sand < 0) {
+    alert("Masukkan jumlah mould dan kebutuhan pasir yang valid.");
+    return;
+  }
+
+  const totalSand = mould * sand;
+  const totalTon = totalSand / 1000;
+
+  document.getElementById("kgResult").innerText =
+    totalSand.toLocaleString("id-ID") + " kg";
+
+  document.getElementById("tonResult").innerText =
+    totalTon.toLocaleString("id-ID", {
+      maximumFractionDigits: 3
+    }) + " ton";
+
+  document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
