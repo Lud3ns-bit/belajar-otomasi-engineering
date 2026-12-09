@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundry Engineering Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.sidebar {
+  width: 230px;
+  height: 100vh;
+  position: fixed;
+  background: #172554;
+  color: white;
+  padding: 25px 15px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 35px;
+}
+
+.menu-title {
+  color: #94a3b8;
+  font-size: 11px;
+  margin: 25px 10px 10px;
+}
+
+.menu a {
+  display: block;
+  padding: 13px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 7px;
+  margin-bottom: 5px;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: #2563eb;
+  color: white;
+}
+
+.main {
+  margin-left: 230px;
+  padding: 30px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.date {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.section-title {
+  margin: 25px 0 15px;
+  font-size: 17px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #00000008;
+  border: 1px solid #e2e8f0;
+}
+
+.card-icon {
+  font-size: 28px;
+}
+
+.card h3 {
+  margin: 12px 0 7px;
+  font-size: 17px;
+}
+
+.card p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.status {
+  display: inline-block;
+  background: #dcfce7;
+  color: #166534;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.soon {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.info {
+  margin-top: 25px;
+  background: #dbeafe;
+  padding: 20px;
+  border-radius: 10px;
+  color: #1e40af;
+}
+
+footer {
+  margin-top: 35px;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media(max-width: 650px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 15px;
+  }
+
+  .logo {
+    margin-bottom: 12px;
+  }
+
+  .menu-title {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .menu a {
+    padding: 9px;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+  <div class="logo">
+    🏭 FOUNDRY TOOLS
+  </div>
+
+  <div class="menu-title">MAIN MENU</div>
+
+  <nav class="menu">
+    <a class="active" href="engineering-dashboard.html">
+      🏠 Dashboard
+    </a>
+
+    <a href="index.html">
+      🧮 Casting Calculator
+    </a>
+
+    <a href="fresh-sand.html">
+      🏖 Fresh Sand
+    </a>
+  </nav>
+
+  <div class="menu-title">ENGINEERING</div>
+
+  <nav class="menu">
+    <a href="#coating">🧪 Coating Evaluation</a>
+    <a href="#defect">🔍 Defect Database</a>
+    <a href="#production">📊 Production Data</a>
+  </nav>
+
+</aside>
+
+<main class="main">
+
+  <header class="header">
+    <div>
+      <h1>Engineering Dashboard</h1>
+      <div class="subtitle">
+        Foundry Engineering Process Management
+      </div>
+    </div>
+
+    <div class="date" id="today"></div>
+  </header>
+
+  <h2 class="section-title">
+    Engineering Tools
+  </h2>
+
+  <section class="cards">
+
+    <div class="card">
+      <div class="card-icon">🧮</div>
+      <h3>Casting Calculator</h3>
+      <span class="status">Available</span>
+      <p>
+        Calculate casting yield, product weight
+        and metal consumption.
+      </p>
+      <a href="index.html">Open Calculator →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🏖</div>
+      <h3>Fresh Sand Calculator</h3>
+      <span class="status">Available</span>
+      <p>
+        Calculate fresh sand consumption
+        based on production quantity.
+      </p>
+      <a href="fresh-sand.html">Open Calculator →</a>
+    </div>
+
+    <div class="card" id="coating">
+      <div class="card-icon">🧪</div>
+      <h3>Coating Evaluation</h3>
+      <span class="status soon">Coming Soon</span>
+      <p>
+        Coating trial records, evaluation
+        and recommendation.
+      </p>
+    </div>
+
+    <div class="card" id="defect">
+      <div class="card-icon">🔍</div>
+      <h3>Defect Database</h3>
+      <span class="status soon">Coming Soon</span>
+      <p>
+        Casting defect documentation,
+        analysis and corrective action.
+      </p>
+    </div>
+
+    <div class="card" id="production">
+      <div class="card-icon">📊</div>
+      <h3>Production Dashboard</h3>
+      <span class="status soon">Coming Soon</span>
+      <p>
+        Production monitoring and
+        engineering performance.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>Process Engineering</h3>
+      <span class="status soon">Coming Soon</span>
+      <p>
+        Process parameters, engineering
+        standards and improvement records.
+      </p>
+    </div>
+
+  </section>
+
+  <div class="info">
+    <strong>Welcome to Foundry Engineering Hub!</strong>
+    <p>
+      Centralized tools for casting calculation,
+      sand management and process improvement.
+    </p>
+  </div>
+
+  <footer>
+    FOUNDRY ENGINEERING TOOLS © 2026
+  </footer>
+
+</main>
+
+<script>
+const today = new Date();
+
+document.getElementById("today").innerText =
+  today.toLocaleDateString("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+</script>
+
+</body>
+</html>
