@@ -4,15 +4,29 @@
 <head>
     <title>Engineering Tools</title>
 </head>
+
 <body>
 
     <h1>My Engineering Tools</h1>
 
-    <p>Welcome to my first application.</p>
+    <p>Belajar JavaScript pertama saya.</p>
 
-    <h2>Foundry Calculator</h2>
+    <button onclick="sapa()">
+        Klik Saya
+    </button>
 
-    <p>Project: FCD Casting</p>
+    <h2 id="hasil"></h2>
+
+    <script>
+
+        function sapa() {
+
+            document.getElementById("hasil").innerHTML =
+            "Halo! Saya berhasil belajar JavaScript!";
+
+        }
+
+    </script>
 
 </body>
 </html>
