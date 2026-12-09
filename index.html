@@ -2,118 +2,153 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foundry Tools</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #eef2f5;
-            padding: 20px;
-            margin: 0;
-        }
+<title>Foundry Tools V2</title>
 
-        .container {
-            max-width: 450px;
-            margin: 20px auto;
-            background: white;
-            padding: 22px;
-            border-radius: 14px;
-        }
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f5;
+    padding: 15px;
+}
 
-        h1 {
-            text-align: center;
-            color: #20364d;
-        }
+.container {
+    max-width: 450px;
+    margin: 20px auto;
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+}
 
-        p {
-            text-align: center;
-            color: #777;
-        }
+h1 {
+    text-align: center;
+    color: #20364d;
+}
 
-        label {
-            display: block;
-            margin-top: 18px;
-            font-weight: bold;
-        }
+.subtitle {
+    text-align: center;
+    color: #777;
+}
 
-        input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px;
-            margin-top: 7px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            font-size: 16px;
-        }
+label {
+    display: block;
+    margin-top: 17px;
+    font-weight: bold;
+}
 
-        button {
-            width: 100%;
-            padding: 14px;
-            margin-top: 22px;
-            background: #176b45;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-        }
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
 
-        .result {
-            margin-top: 22px;
-            padding: 16px;
-            background: #eaf5ef;
-            border-radius: 9px;
-            text-align: center;
-        }
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #176b45;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
 
-        .yield {
-            font-size: 32px;
-            font-weight: bold;
-            color: #176b45;
-        }
-    </style>
+.result {
+    margin-top: 22px;
+    padding: 15px;
+    background: #eaf5ef;
+    border-radius: 9px;
+}
+
+.result p {
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.value {
+    font-size: 23px;
+    font-weight: bold;
+    color: #176b45;
+}
+
+.yield {
+    text-align: center;
+    font-size: 35px;
+    font-weight: bold;
+    color: #176b45;
+}
+
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>FOUNDRY TOOLS</h1>
-    <p>Casting Yield Calculator</p>
+<h1>FOUNDRY TOOLS</h1>
+<p class="subtitle">Multi-Mold Casting Calculator</p>
 
-    <label>Berat Cairan Logam (kg)</label>
-    <input type="number" id="cairan"
-        placeholder="Contoh: 40" min="0" step="any">
+<label>Jumlah Mold</label>
+<input type="number" id="mold"
+placeholder="Contoh: 10" min="1" step="1">
 
-    <label>Jumlah Produk (pcs)</label>
-    <input type="number" id="jumlah"
-        placeholder="Contoh: 24" min="1" step="1">
+<label>Berat Cairan per Mold (kg)</label>
+<input type="number" id="cairan"
+placeholder="Contoh: 40" min="0" step="any">
 
-    <label>Berat per Produk (kg)</label>
-    <input type="number" id="berat"
-        placeholder="Contoh: 0.45" min="0" step="any">
+<label>Jumlah Produk per Mold (pcs)</label>
+<input type="number" id="jumlah"
+placeholder="Contoh: 24" min="1" step="1">
 
-    <button onclick="hitungYield()">
-        HITUNG YIELD
-    </button>
+<label>Berat per Produk (kg)</label>
+<input type="number" id="berat"
+placeholder="Contoh: 0.45" min="0" step="any">
 
-    <div class="result">
-        <p>Total Berat Produk</p>
-        <h2 id="total">0 kg</h2>
+<button onclick="hitungProduksi()">
+HITUNG PRODUKSI
+</button>
 
-        <p>Casting Yield</p>
-        <div class="yield" id="yield">0%</div>
+<div class="result">
 
-        <p id="keterangan">Masukkan data untuk menghitung</p>
-    </div>
+<p>Total Jumlah Produk</p>
+<div class="value" id="totalPcs">0 pcs</div>
+
+<p>Total Berat Cairan</p>
+<div class="value" id="totalCairan">0 kg</div>
+
+<p>Total Berat Produk</p>
+<div class="value" id="totalBerat">0 kg</div>
+
+<hr>
+
+<p style="text-align:center">
+CASTING YIELD
+</p>
+
+<div class="yield" id="yield">0%</div>
+
+<p id="keterangan" style="text-align:center">
+Masukkan data produksi
+</p>
+
+</div>
 
 </div>
 
 <script>
 
-function hitungYield() {
+function hitungProduksi() {
+
+    let mold = Number(
+        document.getElementById("mold").value
+    );
 
     let cairan = Number(
         document.getElementById("cairan").value
@@ -128,27 +163,50 @@ function hitungYield() {
     );
 
     if (
-        cairan <= 0 ||
-        jumlah <= 0 ||
-        berat <= 0 ||
-        !Number.isInteger(jumlah)
+        !Number.isInteger(mold) || mold <= 0 ||
+        !Number.isFinite(cairan) || cairan <= 0 ||
+        !Number.isInteger(jumlah) || jumlah <= 0 ||
+        !Number.isFinite(berat) || berat <= 0
     ) {
-        alert("Masukkan data yang benar!");
+        alert("Periksa kembali semua input!");
         return;
     }
 
-    let total = jumlah * berat;
+    // Menghitung total produk
+    let totalPcs = mold * jumlah;
 
-    let yieldCasting = (total / cairan) * 100;
+    // Menghitung total cairan
+    let totalCairan = mold * cairan;
 
-    document.getElementById("total").innerHTML =
-        total.toFixed(2) + " kg";
+    // Menghitung total berat produk
+    let totalBerat = totalPcs * berat;
+
+    // Menghitung yield
+    let yieldCasting =
+        (totalBerat / totalCairan) * 100;
+
+    // Format angka
+    const format = angka =>
+        angka.toLocaleString("id-ID", {
+            maximumFractionDigits: 2
+        });
+
+    // Menampilkan hasil
+    document.getElementById("totalPcs").innerHTML =
+        format(totalPcs) + " pcs";
+
+    document.getElementById("totalCairan").innerHTML =
+        format(totalCairan) + " kg";
+
+    document.getElementById("totalBerat").innerHTML =
+        format(totalBerat) + " kg";
 
     document.getElementById("yield").innerHTML =
-        yieldCasting.toFixed(2) + "%";
+        format(yieldCasting) + "%";
 
     document.getElementById("keterangan").innerHTML =
         "Perhitungan berhasil!";
+
 }
 
 </script>
