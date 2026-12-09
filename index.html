@@ -1,32 +1,157 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Engineering Tools</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundry Tools</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f5;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 20px auto;
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #20364d;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 16px;
+            background: #eaf5ef;
+            border-radius: 9px;
+            text-align: center;
+        }
+
+        .yield {
+            font-size: 32px;
+            font-weight: bold;
+            color: #176b45;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>My Engineering Tools</h1>
+<div class="container">
 
-    <p>Belajar JavaScript pertama saya.</p>
+    <h1>FOUNDRY TOOLS</h1>
+    <p>Casting Yield Calculator</p>
 
-    <button onclick="sapa()">
-        Klik Saya
+    <label>Berat Cairan Logam (kg)</label>
+    <input type="number" id="cairan"
+        placeholder="Contoh: 40" min="0" step="any">
+
+    <label>Jumlah Produk (pcs)</label>
+    <input type="number" id="jumlah"
+        placeholder="Contoh: 24" min="1" step="1">
+
+    <label>Berat per Produk (kg)</label>
+    <input type="number" id="berat"
+        placeholder="Contoh: 0.45" min="0" step="any">
+
+    <button onclick="hitungYield()">
+        HITUNG YIELD
     </button>
 
-    <h2 id="hasil"></h2>
+    <div class="result">
+        <p>Total Berat Produk</p>
+        <h2 id="total">0 kg</h2>
 
-    <script>
+        <p>Casting Yield</p>
+        <div class="yield" id="yield">0%</div>
 
-        function sapa() {
+        <p id="keterangan">Masukkan data untuk menghitung</p>
+    </div>
 
-            document.getElementById("hasil").innerHTML =
-            "Halo! Saya berhasil belajar JavaScript!";
+</div>
 
-        }
+<script>
 
-    </script>
+function hitungYield() {
+
+    let cairan = Number(
+        document.getElementById("cairan").value
+    );
+
+    let jumlah = Number(
+        document.getElementById("jumlah").value
+    );
+
+    let berat = Number(
+        document.getElementById("berat").value
+    );
+
+    if (
+        cairan <= 0 ||
+        jumlah <= 0 ||
+        berat <= 0 ||
+        !Number.isInteger(jumlah)
+    ) {
+        alert("Masukkan data yang benar!");
+        return;
+    }
+
+    let total = jumlah * berat;
+
+    let yieldCasting = (total / cairan) * 100;
+
+    document.getElementById("total").innerHTML =
+        total.toFixed(2) + " kg";
+
+    document.getElementById("yield").innerHTML =
+        yieldCasting.toFixed(2) + "%";
+
+    document.getElementById("keterangan").innerHTML =
+        "Perhitungan berhasil!";
+}
+
+</script>
 
 </body>
 </html>
