@@ -1,215 +1,244 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Foundry Tools V2</title>
-
-<style>
-body {
-    font-family: Arial, sans-serif;
-    background: #eef2f5;
-    padding: 15px;
-}
-
-.container {
-    max-width: 450px;
-    margin: 20px auto;
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-}
-
-h1 {
-    text-align: center;
-    color: #20364d;
-}
-
-.subtitle {
-    text-align: center;
-    color: #777;
-}
-
-label {
-    display: block;
-    margin-top: 17px;
-    font-weight: bold;
-}
-
-input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
-    margin-top: 7px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 16px;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 22px;
-    background: #176b45;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.result {
-    margin-top: 22px;
-    padding: 15px;
-    background: #eaf5ef;
-    border-radius: 9px;
-}
-
-.result p {
-    color: #555;
-    margin-bottom: 5px;
-}
-
-.value {
-    font-size: 23px;
-    font-weight: bold;
-    color: #176b45;
-}
-
-.yield {
-    text-align: center;
-    font-size: 35px;
-    font-weight: bold;
-    color: #176b45;
-}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="Kalkulator casting yield untuk menghitung efisiensi pemakaian logam pada proses pengecoran.">
+  <title>Kalkulator Casting Yield — Foundry Tools</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101513;
+      --surface: #181f1b;
+      --surface-2: #202923;
+      --border: #303b33;
+      --text: #f3f5ef;
+      --muted: #9aa79d;
+      --accent: #d78a4a;
+      --accent-bright: #f2ad6a;
+      --green: #83c798;
+      --red: #ef8f83;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 82% 0%, #263127 0, transparent 38%), var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1160px; margin: auto; padding: 22px 28px;
+      border-bottom: 1px solid #ffffff12;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 750; letter-spacing: .08em; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #d78a4a1c; color: var(--accent-bright); font-size: 20px; }
+    .top-link { color: var(--muted); text-decoration: none; font-size: 13px; }
+    .top-link:hover { color: var(--text); }
+    main { max-width: 1160px; margin: auto; padding: 48px 28px 56px; }
+    .eyebrow { color: var(--accent-bright); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 9px 0 8px; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -.04em; }
+    .intro { max-width: 600px; margin: 0; color: var(--muted); font-size: 15px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); gap: 20px; margin-top: 32px; align-items: start; }
+    .panel { border: 1px solid var(--border); border-radius: var(--radius); background: #181f1bf2; box-shadow: 0 18px 50px #00000020; }
+    .panel-head { padding: 23px 24px 18px; border-bottom: 1px solid var(--border); }
+    .panel-head h2 { margin: 0; font-size: 17px; }
+    .panel-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    form { padding: 22px 24px 24px; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+    .field { min-width: 0; }
+    label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: #dce2dc; font-size: 13px; font-weight: 650; }
+    .unit { color: var(--muted); font-size: 11px; font-weight: 500; }
+    input { width: 100%; padding: 12px 13px; border: 1px solid var(--border); border-radius: 10px; outline: none; background: #111713; color: var(--text); transition: border-color .2s, box-shadow .2s; }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #d78a4a25; }
+    input::placeholder { color: #667269; }
+    .hint { margin: 7px 0 0; color: #87938a; font-size: 11px; }
+    .error { display: none; margin: 16px 0 0; padding: 11px 13px; border: 1px solid #ef8f8350; border-radius: 9px; background: #ef8f8310; color: var(--red); font-size: 13px; }
+    .error.visible { display: block; }
+    .actions { display: flex; gap: 10px; margin-top: 23px; }
+    .btn { border: 0; border-radius: 10px; padding: 12px 17px; cursor: pointer; font-weight: 750; transition: transform .15s, background .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { flex: 1; background: var(--accent); color: #21150c; }
+    .btn-primary:hover { background: var(--accent-bright); }
+    .btn-secondary { border: 1px solid var(--border); background: transparent; color: var(--muted); }
+    .result-panel { overflow: hidden; }
+    .yield-hero { position: relative; padding: 24px; background: linear-gradient(135deg, #d78a4a18, transparent 75%); border-bottom: 1px solid var(--border); }
+    .yield-label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .yield-value { margin: 4px 0 9px; color: var(--accent-bright); font-size: clamp(48px, 7vw, 66px); font-weight: 800; letter-spacing: -.06em; line-height: 1.1; }
+    .yield-value.good { color: var(--green); }
+    .yield-value.low { color: var(--red); }
+    .status { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
+    .status::before { width: 7px; height: 7px; border-radius: 50%; background: #69756c; content: ""; }
+    .status.good::before { background: var(--green); }
+    .status.low::before { background: var(--red); }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; padding: 5px 24px 15px; }
+    .metric { padding: 16px 0; border-bottom: 1px solid #ffffff0d; }
+    .metric:nth-child(odd) { margin-right: 14px; }
+    .metric:nth-child(even) { margin-left: 14px; }
+    .metric-label { color: var(--muted); font-size: 11px; }
+    .metric-value { margin-top: 4px; font-size: 19px; font-weight: 750; }
+    .metric-value small { color: var(--muted); font-size: 12px; font-weight: 500; }
+    .formula { margin: 0 24px 22px; padding: 13px 15px; border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 12px; }
+    .formula strong { color: #dce2dc; font-weight: 650; }
+    .formula-equation { display: block; margin-top: 5px; color: var(--accent-bright); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .note { margin: 18px 2px 0; color: #859188; font-size: 12px; }
+    footer { max-width: 1160px; margin: auto; padding: 18px 28px 25px; border-top: 1px solid #ffffff12; color: #77837a; font-size: 11px; }
+    @media (max-width: 760px) {
+      main { padding: 36px 18px 42px; }
+      .topbar { padding: 16px 18px; }
+      .workspace { grid-template-columns: 1fr; }
+      .result-panel { grid-row: 1; }
+    }
+    @media (max-width: 460px) {
+      .field-grid { grid-template-columns: 1fr; gap: 15px; }
+      .panel-head, form { padding-left: 18px; padding-right: 18px; }
+      .metrics { padding-left: 18px; padding-right: 18px; }
+      .formula { margin-left: 18px; margin-right: 18px; }
+      .top-link { font-size: 12px; }
+    }
+  </style>
 </head>
-
 <body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">⌁</span> FOUNDRY TOOLS</div>
+    <a class="top-link" href="Engineering-dashboard.html">← Dashboard</a>
+  </header>
 
-<div class="container">
+  <main>
+    <div class="eyebrow">Alat bantu proses pengecoran</div>
+    <h1>Kalkulator Casting Yield</h1>
+    <p class="intro">Hitung efisiensi logam dari berat produk jadi dibandingkan total berat logam cair yang dituang.</p>
 
-<h1>FOUNDRY TOOLS</h1>
-<p class="subtitle">Multi-Mold Casting Calculator</p>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="input-title">
+        <div class="panel-head">
+          <h2 id="input-title">Data produksi</h2>
+          <p>Masukkan parameter untuk satu siklus produksi.</p>
+        </div>
+        <form id="yieldForm" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="mold">Jumlah mold <span class="unit">mold</span></label>
+              <input id="mold" name="mold" type="number" min="1" step="1" placeholder="Contoh: 10" inputmode="numeric" required>
+            </div>
+            <div class="field">
+              <label for="metalPerMold">Logam cair per mold <span class="unit">kg</span></label>
+              <input id="metalPerMold" name="metalPerMold" type="number" min="0.001" step="any" placeholder="Contoh: 40" inputmode="decimal" required>
+              <p class="hint">Termasuk produk, saluran tuang, dan riser.</p>
+            </div>
+            <div class="field">
+              <label for="piecesPerMold">Produk per mold <span class="unit">pcs</span></label>
+              <input id="piecesPerMold" name="piecesPerMold" type="number" min="1" step="1" placeholder="Contoh: 24" inputmode="numeric" required>
+            </div>
+            <div class="field">
+              <label for="weightPerPiece">Berat per produk <span class="unit">kg/pcs</span></label>
+              <input id="weightPerPiece" name="weightPerPiece" type="number" min="0.001" step="any" placeholder="Contoh: 0,45" inputmode="decimal" required>
+            </div>
+          </div>
+          <p class="error" id="errorMessage" role="alert" aria-live="polite"></p>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Hitung yield <span aria-hidden="true">→</span></button>
+            <button class="btn btn-secondary" id="resetButton" type="reset">Reset</button>
+          </div>
+        </form>
+      </section>
 
-<label>Jumlah Mold</label>
-<input type="number" id="mold"
-placeholder="Contoh: 10" min="1" step="1">
+      <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+        <div class="yield-hero">
+          <div class="yield-label" id="result-title">Casting yield</div>
+          <div class="yield-value" id="yieldValue">—%</div>
+          <div class="status" id="yieldStatus">Menunggu data produksi</div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="metric-label">Total produk</div><div class="metric-value" id="totalPieces">— <small>pcs</small></div></div>
+          <div class="metric"><div class="metric-label">Total logam cair</div><div class="metric-value" id="totalMetal">— <small>kg</small></div></div>
+          <div class="metric"><div class="metric-label">Berat produk jadi</div><div class="metric-value" id="totalProduct">— <small>kg</small></div></div>
+          <div class="metric"><div class="metric-label">Sisa / non-produk*</div><div class="metric-value" id="nonProduct">— <small>kg</small></div></div>
+        </div>
+        <div class="formula"><strong>Rumus perhitungan</strong><span class="formula-equation">(berat produk jadi ÷ total logam cair) × 100%</span></div>
+      </section>
+    </div>
+    <p class="note">*Sisa/non-produk adalah selisih total logam cair dengan berat produk. Hasil yield dapat berbeda sesuai definisi yield dan standar proses di fasilitas Anda.</p>
+  </main>
 
-<label>Berat Cairan per Mold (kg)</label>
-<input type="number" id="cairan"
-placeholder="Contoh: 40" min="0" step="any">
+  <footer>FOUNDRY ENGINEERING TOOLS · Kalkulasi dilakukan langsung di perangkat Anda.</footer>
 
-<label>Jumlah Produk per Mold (pcs)</label>
-<input type="number" id="jumlah"
-placeholder="Contoh: 24" min="1" step="1">
+  <script>
+    const form = document.getElementById('yieldForm');
+    const errorMessage = document.getElementById('errorMessage');
+    const numberFormat = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
 
-<label>Berat per Produk (kg)</label>
-<input type="number" id="berat"
-placeholder="Contoh: 0.45" min="0" step="any">
-
-<button onclick="hitungProduksi()">
-HITUNG PRODUKSI
-</button>
-
-<div class="result">
-
-<p>Total Jumlah Produk</p>
-<div class="value" id="totalPcs">0 pcs</div>
-
-<p>Total Berat Cairan</p>
-<div class="value" id="totalCairan">0 kg</div>
-
-<p>Total Berat Produk</p>
-<div class="value" id="totalBerat">0 kg</div>
-
-<hr>
-
-<p style="text-align:center">
-CASTING YIELD
-</p>
-
-<div class="yield" id="yield">0%</div>
-
-<p id="keterangan" style="text-align:center">
-Masukkan data produksi
-</p>
-
-</div>
-
-</div>
-
-<script>
-
-function hitungProduksi() {
-
-    let mold = Number(
-        document.getElementById("mold").value
-    );
-
-    let cairan = Number(
-        document.getElementById("cairan").value
-    );
-
-    let jumlah = Number(
-        document.getElementById("jumlah").value
-    );
-
-    let berat = Number(
-        document.getElementById("berat").value
-    );
-
-    if (
-        !Number.isInteger(mold) || mold <= 0 ||
-        !Number.isFinite(cairan) || cairan <= 0 ||
-        !Number.isInteger(jumlah) || jumlah <= 0 ||
-        !Number.isFinite(berat) || berat <= 0
-    ) {
-        alert("Periksa kembali semua input!");
-        return;
+    function setMetric(id, value, unit) {
+      document.getElementById(id).innerHTML = `${numberFormat.format(value)} <small>${unit}</small>`;
     }
 
-    // Menghitung total produk
-    let totalPcs = mold * jumlah;
+    function resetResults() {
+      document.getElementById('yieldValue').textContent = '—%';
+      document.getElementById('yieldValue').className = 'yield-value';
+      document.getElementById('yieldStatus').textContent = 'Menunggu data produksi';
+      document.getElementById('yieldStatus').className = 'status';
+      ['totalPieces', 'totalMetal', 'totalProduct', 'nonProduct'].forEach((id, index) => {
+        const units = ['pcs', 'kg', 'kg', 'kg'];
+        document.getElementById(id).innerHTML = `— <small>${units[index]}</small>`;
+      });
+    }
 
-    // Menghitung total cairan
-    let totalCairan = mold * cairan;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      errorMessage.classList.remove('visible');
+      const mold = Number(document.getElementById('mold').value);
+      const metalPerMold = Number(document.getElementById('metalPerMold').value);
+      const piecesPerMold = Number(document.getElementById('piecesPerMold').value);
+      const weightPerPiece = Number(document.getElementById('weightPerPiece').value);
 
-    // Menghitung total berat produk
-    let totalBerat = totalPcs * berat;
+      if (!Number.isInteger(mold) || mold <= 0 || !Number.isFinite(metalPerMold) || metalPerMold <= 0 ||
+          !Number.isInteger(piecesPerMold) || piecesPerMold <= 0 || !Number.isFinite(weightPerPiece) || weightPerPiece <= 0) {
+        errorMessage.textContent = 'Periksa kembali data: jumlah mold dan produk harus bilangan bulat positif, sedangkan berat harus lebih besar dari 0.';
+        errorMessage.classList.add('visible');
+        return;
+      }
 
-    // Menghitung yield
-    let yieldCasting =
-        (totalBerat / totalCairan) * 100;
+      const totalPieces = mold * piecesPerMold;
+      const totalMetal = mold * metalPerMold;
+      const totalProduct = totalPieces * weightPerPiece;
+      const nonProduct = totalMetal - totalProduct;
+      const yieldPercent = (totalProduct / totalMetal) * 100;
 
-    // Format angka
-    const format = angka =>
-        angka.toLocaleString("id-ID", {
-            maximumFractionDigits: 2
-        });
+      if (!Number.isFinite(yieldPercent) || !Number.isFinite(totalMetal) || !Number.isFinite(totalProduct)) {
+        errorMessage.textContent = 'Angka terlalu besar untuk dihitung. Periksa kembali nilai yang dimasukkan.';
+        errorMessage.classList.add('visible');
+        return;
+      }
 
-    // Menampilkan hasil
-    document.getElementById("totalPcs").innerHTML =
-        format(totalPcs) + " pcs";
+      setMetric('totalPieces', totalPieces, 'pcs');
+      setMetric('totalMetal', totalMetal, 'kg');
+      setMetric('totalProduct', totalProduct, 'kg');
+      setMetric('nonProduct', nonProduct, 'kg');
+      const yieldElement = document.getElementById('yieldValue');
+      const statusElement = document.getElementById('yieldStatus');
+      yieldElement.textContent = `${numberFormat.format(yieldPercent)}%`;
+      yieldElement.className = `yield-value${yieldPercent > 100 ? ' low' : yieldPercent >= 60 ? ' good' : ''}`;
+      if (yieldPercent > 100) {
+        statusElement.textContent = 'Yield di atas 100% — cek kembali data input';
+        statusElement.className = 'status low';
+      } else if (yieldPercent >= 60) {
+        statusElement.textContent = 'Perhitungan berhasil';
+        statusElement.className = 'status good';
+      } else {
+        statusElement.textContent = 'Perhitungan berhasil';
+        statusElement.className = 'status';
+      }
+    });
 
-    document.getElementById("totalCairan").innerHTML =
-        format(totalCairan) + " kg";
-
-    document.getElementById("totalBerat").innerHTML =
-        format(totalBerat) + " kg";
-
-    document.getElementById("yield").innerHTML =
-        format(yieldCasting) + "%";
-
-    document.getElementById("keterangan").innerHTML =
-        "Perhitungan berhasil!";
-
-}
-
-</script>
-
+    form.addEventListener('reset', () => {
+      errorMessage.classList.remove('visible');
+      resetResults();
+    });
+  </script>
 </body>
 </html>
