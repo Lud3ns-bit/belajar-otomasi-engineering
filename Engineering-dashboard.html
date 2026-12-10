@@ -1,347 +1,249 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Foundry Engineering Dashboard</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
-}
-
-.sidebar {
-  width: 230px;
-  height: 100vh;
-  position: fixed;
-  background: #172554;
-  color: white;
-  padding: 25px 15px;
-}
-
-.logo {
-  font-size: 20px;
-  font-weight: bold;
-  margin-bottom: 35px;
-}
-
-.menu-title {
-  color: #94a3b8;
-  font-size: 11px;
-  margin: 25px 10px 10px;
-}
-
-.menu a {
-  display: block;
-  padding: 13px;
-  color: #cbd5e1;
-  text-decoration: none;
-  border-radius: 7px;
-  margin-bottom: 5px;
-}
-
-.menu a:hover,
-.menu a.active {
-  background: #2563eb;
-  color: white;
-}
-
-.main {
-  margin-left: 230px;
-  padding: 30px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.header h1 {
-  margin: 0;
-  font-size: 25px;
-}
-
-.subtitle {
-  color: #64748b;
-  font-size: 13px;
-  margin-top: 8px;
-}
-
-.date {
-  color: #64748b;
-  font-size: 13px;
-}
-
-.section-title {
-  margin: 25px 0 15px;
-  font-size: 17px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #00000008;
-  border: 1px solid #e2e8f0;
-}
-
-.card-icon {
-  font-size: 28px;
-}
-
-.card h3 {
-  margin: 12px 0 7px;
-  font-size: 17px;
-}
-
-.card p {
-  color: #64748b;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.card a {
-  display: inline-block;
-  margin-top: 10px;
-  color: #2563eb;
-  font-weight: bold;
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.status {
-  display: inline-block;
-  background: #dcfce7;
-  color: #166534;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 11px;
-}
-
-.soon {
-  background: #f1f5f9;
-  color: #64748b;
-}
-
-.info {
-  margin-top: 25px;
-  background: #dbeafe;
-  padding: 20px;
-  border-radius: 10px;
-  color: #1e40af;
-}
-
-footer {
-  margin-top: 35px;
-  color: #94a3b8;
-  font-size: 12px;
-  text-align: center;
-}
-
-@media(max-width: 650px) {
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: relative;
-    padding: 15px;
-  }
-
-  .logo {
-    margin-bottom: 12px;
-  }
-
-  .menu-title {
-    display: none;
-  }
-
-  .menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .menu a {
-    padding: 9px;
-    font-size: 12px;
-    margin: 0;
-  }
-
-  .main {
-    margin-left: 0;
-    padding: 20px 15px;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
-  .header h1 {
-    font-size: 21px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="Dashboard engineering pengecoran: kalkulator yield, analisis defect, dan penggunaan material per produk cor.">
+  <title>Dashboard Engineering Proses — Foundry Tools</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101513;--surface:#181f1b;--surface2:#202923;--border:#303b33;--text:#f3f5ef;--muted:#9aa79d;--accent:#d78a4a;--bright:#f2ad6a;--green:#83c798;--red:#ef8f83;--blue:#8eb9e8;--radius:15px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#263127 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px max(22px,calc((100vw - 1200px)/2));border-bottom:1px solid #ffffff12;background:#101513eb;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.08em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#d78a4a1c;color:var(--bright);font-size:19px}.topnav{display:flex;gap:5px}.topnav a{padding:8px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:12px}.topnav a:hover{background:var(--surface2);color:var(--text)}
+    main{max-width:1200px;margin:auto;padding:34px 24px 50px}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--bright);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{margin:6px 0 4px;font-size:clamp(27px,4vw,36px);letter-spacing:-.04em;line-height:1.15}.heading p{margin:0;color:var(--muted);font-size:13px}.today{color:var(--muted);font-size:12px;white-space:nowrap}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.kpi,.panel{border:1px solid var(--border);border-radius:var(--radius);background:#181f1bf2;box-shadow:0 12px 35px #00000014}.kpi{padding:17px 18px}.kpi-label{color:var(--muted);font-size:11px}.kpi-value{margin-top:7px;font-size:25px;font-weight:800;letter-spacing:-.03em}.kpi-sub{margin-top:2px;color:#859188;font-size:10px}.accent{color:var(--bright)}.green{color:var(--green)}.blue{color:var(--blue)}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-bottom:16px}.panel{min-width:0;overflow:hidden}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--border)}.panel-head h2{margin:0;font-size:15px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.panel-body{padding:18px 20px}.tag{padding:4px 8px;border:1px solid var(--border);border-radius:30px;color:var(--muted);font-size:10px;white-space:nowrap}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;margin-bottom:6px;color:#dce2dc;font-size:11px;font-weight:650}input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:9px;outline:none;background:#111713;color:var(--text)}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #d78a4a20}input::placeholder,textarea::placeholder{color:#667269}textarea{min-height:72px;resize:vertical}.help{margin:5px 0 0;color:#849087;font-size:10px}.actions{display:flex;gap:8px;margin-top:14px}.btn{padding:10px 13px;border:0;border-radius:9px;background:var(--accent);color:#21150c;font-weight:750;font-size:12px}.btn:hover{background:var(--bright)}.btn.secondary{border:1px solid var(--border);background:transparent;color:var(--muted)}.btn.secondary:hover{background:var(--surface2);color:var(--text)}.btn.danger{border:1px solid #ef8f8340;background:transparent;color:var(--red)}
+    .calc-result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.result-box{padding:12px;border-radius:10px;background:var(--surface2)}.result-box span{display:block;color:var(--muted);font-size:10px}.result-box strong{display:block;margin-top:3px;font-size:18px}.result-box.primary{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;background:#d78a4a17}.result-box.primary strong{color:var(--bright);font-size:30px}.formula{margin:12px 0 0;color:#859188;font-size:10px}
+    .chart-empty,.empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:12px}.chart-list{display:grid;gap:13px}.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;align-items:center;gap:10px;font-size:11px}.bar-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar-track{height:8px;border-radius:8px;background:#2c362f;overflow:hidden}.bar-fill{height:100%;border-radius:8px;background:var(--accent)}.bar-count{color:var(--muted);text-align:right;white-space:nowrap}.defect-summary{display:flex;gap:16px;padding:12px 0 16px;margin-bottom:4px;border-bottom:1px solid #ffffff0d}.defect-summary strong{display:block;font-size:18px}.defect-summary span{color:var(--muted);font-size:10px}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:10px 9px;border-bottom:1px solid #ffffff0d;text-align:left;font-size:11px}th{color:var(--muted);font-weight:650}td{color:#dce2dc}.table-actions{width:50px;text-align:right}.delete-btn{border:0;background:none;color:#9aa79d;font-size:16px}.delete-btn:hover{color:var(--red)}.section{margin-bottom:16px}.section .panel-head{align-items:center}.section-count{color:var(--muted);font-size:10px}.material-product{padding:15px 0;border-bottom:1px solid #ffffff0d}.material-product:last-child{border-bottom:0;padding-bottom:0}.material-title{display:flex;justify-content:space-between;gap:12px;margin-bottom:11px;font-size:12px;font-weight:750}.material-title span{color:var(--muted);font-size:10px;font-weight:500}.material-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.material-cell{padding:9px;border-radius:8px;background:var(--surface2)}.material-cell small{display:block;color:var(--muted);font-size:9px}.material-cell b{display:block;margin-top:2px;font-size:12px}.notice{margin:0 0 15px;padding:10px 13px;border:1px solid #8eb9e830;border-radius:9px;background:#8eb9e80c;color:#b5cce4;font-size:11px}.hidden{display:none!important}.footer{padding-top:16px;border-top:1px solid #ffffff12;color:#77837a;font-size:10px;text-align:center}
+    @media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.topbar{padding:10px 16px}.topnav a{padding:7px;font-size:11px}}
+    @media(max-width:540px){main{padding:25px 14px 35px}.heading{align-items:flex-start;flex-direction:column;gap:7px}.kpis{gap:9px}.kpi{padding:13px}.kpi-value{font-size:21px}.panel-head,.panel-body{padding-left:15px;padding-right:15px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.material-grid{grid-template-columns:1fr 1fr}.topnav{gap:0}.topnav a{font-size:10px;padding:7px 5px}.brand{font-size:11px}.brand .mark{width:30px;height:30px}}
+  </style>
 </head>
-
 <body>
-
-<aside class="sidebar">
-
-  <div class="logo">
-    🏭 FOUNDRY TOOLS
-  </div>
-
-  <div class="menu-title">MAIN MENU</div>
-
-  <nav class="menu">
-    <a class="active" href="engineering-dashboard.html">
-      🏠 Dashboard
-    </a>
-
-    <a href="index.html">
-      🧮 Casting Calculator
-    </a>
-
-    <a href="fresh-sand.html">
-      🏖 Fresh Sand
-    </a>
-  </nav>
-
-  <div class="menu-title">ENGINEERING</div>
-
-  <nav class="menu">
-    <a href="#coating">🧪 Coating Evaluation</a>
-    <a href="#defect">🔍 Defect Database</a>
-    <a href="#production">📊 Production Data</a>
-  </nav>
-
-</aside>
-
-<main class="main">
-
-  <header class="header">
-    <div>
-      <h1>Engineering Dashboard</h1>
-      <div class="subtitle">
-        Foundry Engineering Process Management
-      </div>
-    </div>
-
-    <div class="date" id="today"></div>
+  <header class="topbar">
+    <a class="brand" href="#overview" style="color:inherit;text-decoration:none"><span class="mark" aria-hidden="true">⌁</span> FOUNDRY ENGINEERING</a>
+    <nav class="topnav" aria-label="Navigasi utama"><a href="#yield">Yield</a><a href="#defects">Defect</a><a href="#materials">Material</a><a href="fresh-sand.html">Fresh sand ↗</a></nav>
   </header>
+  <main id="overview">
+    <div class="heading"><div><div class="eyebrow">Process engineering · Foundry</div><h1>Engineering Dashboard</h1><p>Pantau yield, kualitas produk, dan pemakaian material dalam satu tempat.</p></div><div class="today" id="today"></div></div>
 
-  <h2 class="section-title">
-    Engineering Tools
-  </h2>
+    <section class="kpis" aria-label="Ringkasan produksi">
+      <article class="kpi"><div class="kpi-label">Rata-rata casting yield</div><div class="kpi-value accent" id="kpiYield">—%</div><div class="kpi-sub">Dari catatan material produksi</div></article>
+      <article class="kpi"><div class="kpi-label">Tingkat defect</div><div class="kpi-value" id="kpiDefect">—%</div><div class="kpi-sub" id="kpiDefectSub">Dari produk yang diperiksa</div></article>
+      <article class="kpi"><div class="kpi-label">Total produk diperiksa</div><div class="kpi-value blue" id="kpiInspected">0</div><div class="kpi-sub">Akumulasi catatan inspeksi</div></article>
+      <article class="kpi"><div class="kpi-label">Produk tercatat</div><div class="kpi-value green" id="kpiProducts">0</div><div class="kpi-sub">Jenis produk dengan data material</div></article>
+    </section>
 
-  <section class="cards">
+    <div class="grid">
+      <section class="panel" id="yield">
+        <div class="panel-head"><div><h2>🧮 Kalkulator casting yield</h2><p>Hitung estimasi yield per batch produksi.</p></div><span class="tag">Kalkulator</span></div>
+        <div class="panel-body">
+          <form id="yieldForm">
+            <div class="fields">
+              <div class="field"><label for="yMolds">Jumlah mold</label><input id="yMolds" type="number" min="1" step="1" placeholder="Contoh: 10" required></div>
+              <div class="field"><label for="yPour">Logam cair per mold (kg)</label><input id="yPour" type="number" min="0.001" step="any" placeholder="Contoh: 40" required></div>
+              <div class="field"><label for="yPieces">Produk per mold (pcs)</label><input id="yPieces" type="number" min="1" step="1" placeholder="Contoh: 24" required></div>
+              <div class="field"><label for="yWeight">Berat per produk (kg)</label><input id="yWeight" type="number" min="0.001" step="any" placeholder="Contoh: 0,45" required></div>
+            </div>
+            <div class="actions"><button class="btn" type="submit">Hitung yield</button><button class="btn secondary" type="reset">Reset</button></div>
+          </form>
+          <div class="calc-result" aria-live="polite">
+            <div class="result-box primary"><div><span>CASTING YIELD</span><strong id="yieldOut">—%</strong></div><span id="yieldMessage">Masukkan data produksi</span></div>
+            <div class="result-box"><span>Total produk jadi</span><strong id="productOut">— pcs</strong></div>
+            <div class="result-box"><span>Total logam cair</span><strong id="metalOut">— kg</strong></div>
+            <div class="result-box"><span>Berat produk</span><strong id="weightOut">— kg</strong></div>
+            <div class="result-box"><span>Sisa / non-produk*</span><strong id="lossOut">— kg</strong></div>
+          </div>
+          <p class="formula">Rumus: (total berat produk jadi ÷ total logam cair) × 100%. *Sisa/non-produk adalah selisih logam cair dengan produk jadi.</p>
+        </div>
+      </section>
 
-    <div class="card">
-      <div class="card-icon">🧮</div>
-      <h3>Casting Calculator</h3>
-      <span class="status">Available</span>
-      <p>
-        Calculate casting yield, product weight
-        and metal consumption.
-      </p>
-      <a href="index.html">Open Calculator →</a>
+      <section class="panel" id="defects">
+        <div class="panel-head"><div><h2>🔍 Analisis defect casting</h2><p>Pareto defect berdasarkan data inspeksi yang dicatat.</p></div><span class="tag" id="defectRecordCount">0 catatan</span></div>
+        <div class="panel-body">
+          <div class="defect-summary"><div><strong id="defectTotal">0</strong><span>produk defect</span></div><div><strong id="defectRate">0%</strong><span>defect rate</span></div><div><strong id="topDefect">—</strong><span>defect terbanyak</span></div></div>
+          <div id="defectChart" class="chart-empty">Belum ada data inspeksi. Tambahkan catatan untuk melihat analisis defect.</div>
+        </div>
+      </section>
     </div>
 
-    <div class="card">
-      <div class="card-icon">🏖</div>
-      <h3>Fresh Sand Calculator</h3>
-      <span class="status">Available</span>
-      <p>
-        Calculate fresh sand consumption
-        based on production quantity.
-      </p>
-      <a href="fresh-sand.html">Open Calculator →</a>
-    </div>
+    <section class="panel section">
+      <div class="panel-head"><div><h2>📝 Catat inspeksi defect</h2><p>Data tersimpan di browser perangkat ini.</p></div><span class="tag">Input kualitas</span></div>
+      <div class="panel-body">
+        <form id="defectForm">
+          <div class="fields">
+            <div class="field"><label for="dDate">Tanggal inspeksi</label><input id="dDate" type="date" required></div>
+            <div class="field"><label for="dProduct">Nama produk</label><input id="dProduct" maxlength="60" placeholder="Contoh: Housing Pump A" required></div>
+            <div class="field"><label for="dType">Jenis defect</label><select id="dType" required><option value="">Pilih defect</option><option>Porositas</option><option>Inklusi pasir</option><option>Cold shut / misrun</option><option>Shrinkage / rongga susut</option><option>Retak</option><option>Dimensi</option><option>Permukaan</option><option>Lainnya</option></select></div>
+            <div class="field"><label for="dInspected">Jumlah diperiksa (pcs)</label><input id="dInspected" type="number" min="1" step="1" placeholder="Contoh: 120" required></div>
+            <div class="field"><label for="dCount">Jumlah defect (pcs)</label><input id="dCount" type="number" min="0" step="1" placeholder="Contoh: 6" required></div>
+            <div class="field"><label for="dNotes">Catatan / dugaan penyebab (opsional)</label><input id="dNotes" maxlength="140" placeholder="Misalnya: area dekat riser"></div>
+          </div>
+          <div class="actions"><button class="btn" type="submit">Simpan inspeksi</button></div>
+        </form>
+      </div>
+    </section>
 
-    <div class="card" id="coating">
-      <div class="card-icon">🧪</div>
-      <h3>Coating Evaluation</h3>
-      <span class="status soon">Coming Soon</span>
-      <p>
-        Coating trial records, evaluation
-        and recommendation.
-      </p>
-    </div>
+    <section class="panel section" id="materials">
+      <div class="panel-head"><div><h2>⚙️ Penggunaan material per produk cor</h2><p>Catat jumlah produksi dan total material yang digunakan.</p></div><span class="tag">Input produksi</span></div>
+      <div class="panel-body">
+        <div class="notice">Angka material per produk adalah total pemakaian pada batch ÷ jumlah produk tercatat. Casting yield dihitung dari berat produk jadi ÷ berat logam cair batch. Pastikan satuan input konsisten.</div>
+        <form id="materialForm">
+          <div class="fields">
+            <div class="field"><label for="mDate">Tanggal produksi</label><input id="mDate" type="date" required></div>
+            <div class="field"><label for="mProduct">Nama / kode produk</label><input id="mProduct" maxlength="60" placeholder="Contoh: Housing Pump A" required></div>
+            <div class="field"><label for="mQty">Jumlah produk cor (pcs)</label><input id="mQty" type="number" min="1" step="1" placeholder="Contoh: 120" required></div>
+            <div class="field"><label for="mWeight">Berat satu produk (kg)</label><input id="mWeight" type="number" min="0.001" step="any" placeholder="Berat casting bersih" required></div>
+            <div class="field"><label for="mMetal">Total logam cair (kg)</label><input id="mMetal" type="number" min="0.001" step="any" placeholder="Logam yang dituang" required></div>
+            <div class="field"><label for="mSand">Pasir cetak baru (kg)</label><input id="mSand" type="number" min="0" step="any" placeholder="Boleh 0 jika tidak dicatat" value="0" required></div>
+            <div class="field"><label for="mBinder">Binder / resin (kg)</label><input id="mBinder" type="number" min="0" step="any" placeholder="Boleh 0 jika tidak dicatat" value="0" required></div>
+            <div class="field"><label for="mOther">Material lain (kg)</label><input id="mOther" type="number" min="0" step="any" placeholder="Opsional, mis. coating" value="0" required></div>
+          </div>
+          <div class="actions"><button class="btn" type="submit">Simpan data produksi</button></div>
+        </form>
+      </div>
+    </section>
 
-    <div class="card" id="defect">
-      <div class="card-icon">🔍</div>
-      <h3>Defect Database</h3>
-      <span class="status soon">Coming Soon</span>
-      <p>
-        Casting defect documentation,
-        analysis and corrective action.
-      </p>
-    </div>
+    <section class="panel section">
+      <div class="panel-head"><div><h2>Ringkasan pemakaian per produk</h2><p>Rata-rata tertimbang dari semua batch yang tersimpan.</p></div><span class="section-count" id="materialRecordCount">0 batch</span></div>
+      <div class="panel-body" id="materialSummary"><div class="empty">Belum ada data material. Isi formulir produksi di atas untuk memulai.</div></div>
+    </section>
 
-    <div class="card" id="production">
-      <div class="card-icon">📊</div>
-      <h3>Production Dashboard</h3>
-      <span class="status soon">Coming Soon</span>
-      <p>
-        Production monitoring and
-        engineering performance.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">⚙️</div>
-      <h3>Process Engineering</h3>
-      <span class="status soon">Coming Soon</span>
-      <p>
-        Process parameters, engineering
-        standards and improvement records.
-      </p>
-    </div>
-
-  </section>
-
-  <div class="info">
-    <strong>Welcome to Foundry Engineering Hub!</strong>
-    <p>
-      Centralized tools for casting calculation,
-      sand management and process improvement.
-    </p>
-  </div>
-
-  <footer>
-    FOUNDRY ENGINEERING TOOLS © 2026
-  </footer>
-
-</main>
-
+    <section class="panel section">
+      <div class="panel-head"><div><h2>Riwayat data</h2><p>Hapus catatan satu per satu jika ada input yang keliru.</p></div><button class="btn danger" id="clearData" type="button">Hapus semua data</button></div>
+      <div class="panel-body" style="padding-top:8px">
+        <h3 style="font-size:12px;margin:6px 0">Data inspeksi defect</h3><div class="table-wrap" id="defectHistory"></div>
+        <h3 style="font-size:12px;margin:20px 0 6px">Data produksi material</h3><div class="table-wrap" id="materialHistory"></div>
+      </div>
+    </section>
+    <div class="footer">FOUNDRY ENGINEERING TOOLS · Data disimpan lokal di browser dan tidak dikirim ke server.</div>
+  </main>
 <script>
-const today = new Date();
+  const STORAGE_KEY = 'foundryEngineeringDashboard.v1';
+  const fmt = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
+  const dateFmt = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  const todayISO = new Date().toISOString().slice(0, 10);
+  document.getElementById('today').textContent = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  document.getElementById('dDate').value = todayISO;
+  document.getElementById('mDate').value = todayISO;
 
-document.getElementById("today").innerText =
-  today.toLocaleDateString("id-ID", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric"
+  function loadData() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return { defects: Array.isArray(saved.defects) ? saved.defects : [], batches: Array.isArray(saved.batches) ? saved.batches : [] };
+    } catch { return { defects: [], batches: [] }; }
+  }
+  let data = loadData();
+  function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); render(); }
+  function safe(value) { const el = document.createElement('span'); el.textContent = String(value ?? ''); return el.innerHTML; }
+  function dateLabel(iso) { if (!iso) return '—'; const d = new Date(`${iso}T00:00:00`); return Number.isNaN(d.getTime()) ? '—' : dateFmt.format(d); }
+  function sum(items, field) { return items.reduce((total, item) => total + (Number(item[field]) || 0), 0); }
+
+  document.getElementById('yieldForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const molds = Number(document.getElementById('yMolds').value);
+    const pour = Number(document.getElementById('yPour').value);
+    const pieces = Number(document.getElementById('yPieces').value);
+    const weight = Number(document.getElementById('yWeight').value);
+    if (!Number.isInteger(molds) || molds <= 0 || !Number.isInteger(pieces) || pieces <= 0 || pour <= 0 || weight <= 0) return;
+    const totalPieces = molds * pieces, totalMetal = molds * pour, totalProduct = totalPieces * weight;
+    const percent = totalProduct / totalMetal * 100;
+    document.getElementById('yieldOut').textContent = `${fmt.format(percent)}%`;
+    document.getElementById('yieldOut').style.color = percent > 100 ? 'var(--red)' : 'var(--bright)';
+    document.getElementById('productOut').textContent = `${fmt.format(totalPieces)} pcs`;
+    document.getElementById('metalOut').textContent = `${fmt.format(totalMetal)} kg`;
+    document.getElementById('weightOut').textContent = `${fmt.format(totalProduct)} kg`;
+    document.getElementById('lossOut').textContent = `${fmt.format(totalMetal - totalProduct)} kg`;
+    document.getElementById('yieldMessage').textContent = percent > 100 ? 'Yield > 100% — periksa input' : 'Hasil perhitungan';
   });
-</script>
+  document.getElementById('yieldForm').addEventListener('reset', () => setTimeout(() => {
+    ['yieldOut','productOut','metalOut','weightOut','lossOut'].forEach((id, i) => document.getElementById(id).textContent = ['—%','— pcs','— kg','— kg','— kg'][i]);
+    document.getElementById('yieldOut').style.color = '';
+    document.getElementById('yieldMessage').textContent = 'Masukkan data produksi';
+  }, 0));
 
+  document.getElementById('defectForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const inspected = Number(document.getElementById('dInspected').value), count = Number(document.getElementById('dCount').value);
+    if (!Number.isInteger(inspected) || inspected < 1 || !Number.isInteger(count) || count < 0 || count > inspected) {
+      document.getElementById('dCount').setCustomValidity('Jumlah defect harus antara 0 dan jumlah yang diperiksa.');
+      document.getElementById('dCount').reportValidity(); document.getElementById('dCount').setCustomValidity(''); return;
+    }
+    data.defects.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`, date: document.getElementById('dDate').value, product: document.getElementById('dProduct').value.trim(), type: document.getElementById('dType').value, inspected, count, notes: document.getElementById('dNotes').value.trim() });
+    persist(); event.target.reset(); document.getElementById('dDate').value = todayISO;
+  });
+
+  document.getElementById('materialForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const qty = Number(document.getElementById('mQty').value), weight = Number(document.getElementById('mWeight').value), metal = Number(document.getElementById('mMetal').value);
+    if (!Number.isInteger(qty) || qty < 1 || weight <= 0 || metal <= 0) return;
+    data.batches.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`, date: document.getElementById('mDate').value, product: document.getElementById('mProduct').value.trim(), qty, weight, metal, sand: Number(document.getElementById('mSand').value), binder: Number(document.getElementById('mBinder').value), other: Number(document.getElementById('mOther').value) });
+    persist(); event.target.reset(); document.getElementById('mDate').value = todayISO;
+    ['mSand','mBinder','mOther'].forEach(id => document.getElementById(id).value = '0');
+  });
+
+  function tableMarkup(headers, rows, type) {
+    if (!rows.length) return '<div class="empty">Belum ada catatan.</div>';
+    const head = headers.map(h => `<th>${h}</th>`).join('');
+    const body = rows.map(item => `<tr>${item.cells.map(value => `<td>${safe(value)}</td>`).join('')}<td class="table-actions"><button class="delete-btn" type="button" title="Hapus catatan" aria-label="Hapus catatan" data-delete="${type}" data-id="${safe(item.id)}">×</button></td></tr>`).join('');
+    return `<table><thead><tr>${head}<th></th></tr></thead><tbody>${body}</tbody></table>`;
+  }
+
+  function render() {
+    const inspected = sum(data.defects, 'inspected'), defective = sum(data.defects, 'count');
+    const totalMetal = sum(data.batches, 'metal'), totalProduct = data.batches.reduce((n, batch) => n + batch.qty * batch.weight, 0);
+    const yieldPct = totalMetal ? totalProduct / totalMetal * 100 : null;
+    document.getElementById('kpiYield').textContent = yieldPct === null ? '—%' : `${fmt.format(yieldPct)}%`;
+    document.getElementById('kpiDefect').textContent = inspected ? `${fmt.format(defective / inspected * 100)}%` : '—%';
+    document.getElementById('kpiInspected').textContent = fmt.format(inspected);
+    document.getElementById('kpiDefectSub').textContent = `${fmt.format(defective)} defect dari ${fmt.format(inspected)} pcs diperiksa`;
+
+    const defectTypes = {};
+    data.defects.forEach(item => defectTypes[item.type] = (defectTypes[item.type] || 0) + Number(item.count));
+    const ranked = Object.entries(defectTypes).filter(([, count]) => count > 0).sort((a,b) => b[1] - a[1]);
+    document.getElementById('defectTotal').textContent = fmt.format(defective);
+    document.getElementById('defectRate').textContent = inspected ? `${fmt.format(defective / inspected * 100)}%` : '0%';
+    document.getElementById('topDefect').textContent = ranked[0]?.[0] || '—';
+    document.getElementById('defectRecordCount').textContent = `${data.defects.length} catatan`;
+    const chart = document.getElementById('defectChart');
+    if (!ranked.length) chart.className = 'chart-empty', chart.textContent = 'Belum ada data inspeksi. Tambahkan catatan untuk melihat analisis defect.';
+    else {
+      chart.className = 'chart-list';
+      chart.innerHTML = ranked.map(([type, count]) => `<div class="bar-row"><span class="bar-name" title="${safe(type)}">${safe(type)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, count / ranked[0][1] * 100)}%"></div></div><span class="bar-count">${fmt.format(count)} pcs · ${fmt.format(defective ? count / defective * 100 : 0)}%</span></div>`).join('');
+    }
+
+    const products = new Map();
+    data.batches.forEach(batch => {
+      const key = batch.product.trim().toLocaleLowerCase('id-ID');
+      if (!products.has(key)) products.set(key, { name: batch.product, qty: 0, productWeight: 0, metal: 0, sand: 0, binder: 0, other: 0, batches: 0 });
+      const p = products.get(key); p.qty += Number(batch.qty); p.productWeight += Number(batch.qty) * Number(batch.weight); p.metal += Number(batch.metal); p.sand += Number(batch.sand); p.binder += Number(batch.binder); p.other += Number(batch.other); p.batches++;
+    });
+    document.getElementById('kpiProducts').textContent = fmt.format(products.size);
+    document.getElementById('materialRecordCount').textContent = `${data.batches.length} batch`;
+    const summary = document.getElementById('materialSummary');
+    if (!products.size) summary.innerHTML = '<div class="empty">Belum ada data material. Isi formulir produksi di atas untuk memulai.</div>';
+    else summary.innerHTML = [...products.values()].map(p => {
+      const yieldValue = p.metal ? p.productWeight / p.metal * 100 : 0;
+      return `<article class="material-product"><div class="material-title">${safe(p.name)} <span>${fmt.format(p.qty)} pcs · ${p.batches} batch · yield ${fmt.format(yieldValue)}%</span></div><div class="material-grid"><div class="material-cell"><small>Logam cair / produk</small><b>${fmt.format(p.metal / p.qty)} kg</b></div><div class="material-cell"><small>Pasir baru / produk</small><b>${fmt.format(p.sand / p.qty)} kg</b></div><div class="material-cell"><small>Binder / produk</small><b>${fmt.format(p.binder / p.qty)} kg</b></div><div class="material-cell"><small>Material lain / produk</small><b>${fmt.format(p.other / p.qty)} kg</b></div></div></article>`;
+    }).join('');
+    document.getElementById('defectHistory').innerHTML = tableMarkup(['Tanggal','Produk','Jenis defect','Diperiksa','Defect','Catatan'], data.defects.map(x => ({ id:x.id, cells:[dateLabel(x.date),x.product,x.type,`${fmt.format(x.inspected)} pcs`,`${fmt.format(x.count)} pcs`,x.notes || '—'] })), 'defect');
+    document.getElementById('materialHistory').innerHTML = tableMarkup(['Tanggal','Produk','Jumlah','Berat produk','Logam cair','Pasir','Binder','Lainnya'], data.batches.map(x => ({ id:x.id, cells:[dateLabel(x.date),x.product,`${fmt.format(x.qty)} pcs`,`${fmt.format(x.weight)} kg/pcs`,`${fmt.format(x.metal)} kg`,`${fmt.format(x.sand)} kg`,`${fmt.format(x.binder)} kg`,`${fmt.format(x.other)} kg`] })), 'batch');
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-delete]');
+    if (!button) return;
+    const key = button.dataset.delete === 'defect' ? 'defects' : 'batches';
+    data[key] = data[key].filter(item => item.id !== button.dataset.id);
+    persist();
+  });
+  document.getElementById('clearData').addEventListener('click', () => {
+    if (!data.defects.length && !data.batches.length) return;
+    if (confirm('Hapus semua data inspeksi dan produksi yang tersimpan di browser ini?')) { data = { defects: [], batches: [] }; persist(); }
+  });
+  render();
+</script>
 </body>
 </html>
