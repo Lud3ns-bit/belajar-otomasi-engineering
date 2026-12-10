@@ -1,111 +1,96 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fresh Sand Calculator</title>
-
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  padding: 20px;
-}
-.container {
-  max-width: 450px;
-  margin: auto;
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-}
-h2 {
-  text-align: center;
-  color: #1e3a5f;
-}
-label {
-  display: block;
-  margin-top: 15px;
-  font-weight: bold;
-}
-input {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  box-sizing: border-box;
-  font-size: 16px;
-}
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 20px;
-  background: #166534;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  font-size: 16px;
-}
-.result {
-  margin-top: 20px;
-  padding: 15px;
-  background: #dcfce7;
-  border-radius: 8px;
-  display: none;
-}
-.value {
-  font-size: 25px;
-  font-weight: bold;
-  color: #166534;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="Kalkulator berat pasir berdasarkan waktu keluaran mesin mixer pasir.">
+  <title>Kalkulator Berat Pasir — Foundry Tools</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101513;--surface:#181f1b;--surface2:#202923;--border:#303b33;--text:#f3f5ef;--muted:#9aa79d;--accent:#d78a4a;--bright:#f2ad6a;--green:#83c798;--red:#ef8f83}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#263127 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.topbar{display:flex;align-items:center;justify-content:space-between;max-width:980px;margin:auto;padding:20px 24px;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.08em}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#d78a4a1c;color:var(--bright);font-size:20px}.topbar a{color:var(--muted);font-size:12px;text-decoration:none}.topbar a:hover{color:var(--text)}main{max-width:980px;margin:auto;padding:50px 24px}.eyebrow{color:var(--bright);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{margin:8px 0;font-size:clamp(30px,5vw,43px);line-height:1.1;letter-spacing:-.04em}.intro{max-width:580px;margin:0;color:var(--muted);font-size:14px}.layout{display:grid;grid-template-columns:1fr .9fr;gap:18px;margin-top:30px}.panel{border:1px solid var(--border);border-radius:16px;background:#181f1bf2;box-shadow:0 16px 42px #00000020;overflow:hidden}.panel-head{padding:21px 22px 16px;border-bottom:1px solid var(--border)}.panel-head h2{margin:0;font-size:16px}.panel-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.panel-body{padding:22px}label{display:block;margin-bottom:8px;color:#dce2dc;font-size:13px;font-weight:650}input{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;outline:none;background:#111713;color:var(--text);font:inherit;font-size:18px}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #d78a4a25}input::placeholder{color:#667269}.hint{margin:8px 0 0;color:#87938a;font-size:11px}.actions{display:flex;gap:9px;margin-top:18px}.btn{padding:11px 15px;border:0;border-radius:9px;background:var(--accent);color:#21150c;font-weight:750;cursor:pointer}.btn:hover{background:var(--bright)}.btn.secondary{border:1px solid var(--border);background:transparent;color:var(--muted)}.btn.secondary:hover{background:var(--surface2);color:var(--text)}.result{display:grid;gap:10px}.hero{padding:18px;border-radius:12px;background:linear-gradient(135deg,#d78a4a1d,transparent 90%);border:1px solid #d78a4a30}.hero-label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.hero-value{margin:4px 0 0;color:var(--bright);font-size:clamp(34px,6vw,48px);font-weight:850;letter-spacing:-.05em;line-height:1.15}.hero-value small{font-size:18px;letter-spacing:0}.metric{display:flex;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:10px;background:var(--surface2)}.metric span{color:var(--muted);font-size:12px}.metric strong{font-size:13px}.formula{margin-top:16px;padding:13px 14px;border-radius:10px;background:#111713;color:var(--muted);font-size:11px}.formula strong{color:#dce2dc}.formula code{display:block;margin-top:6px;color:var(--bright);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}.note{margin:20px 0 0;color:#859188;font-size:11px}.status{min-height:18px;margin-top:10px;color:var(--red);font-size:12px}footer{max-width:980px;margin:auto;padding:17px 24px 24px;border-top:1px solid #ffffff12;color:#77837a;font-size:10px;text-align:center}@media(max-width:680px){main{padding:35px 17px}.topbar{padding:15px 17px}.layout{grid-template-columns:1fr}.panel-head,.panel-body{padding-left:17px;padding-right:17px}}
+  </style>
 </head>
-
 <body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true">⌁</span> FOUNDRY TOOLS</div>
+    <a href="Engineering-dashboard.html">← Dashboard engineering</a>
+  </header>
+  <main>
+    <div class="eyebrow">Kalkulator proses pasir</div>
+    <h1>Berat pasir dari waktu mixer</h1>
+    <p class="intro">Masukkan durasi pasir keluar dari mixer untuk mengetahui estimasi berat pasir yang digunakan mengisi cetakan.</p>
 
-<div class="container">
-  <h2>Fresh Sand Calculator</h2>
-  <p>Perhitungan kebutuhan pasir baru untuk produksi mould.</p>
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-head"><h2>Waktu pengisian</h2><p>Masukkan durasi keluaran pasir dalam detik.</p></div>
+        <div class="panel-body">
+          <form id="sandForm" novalidate>
+            <label for="seconds">Waktu pasir keluar <span style="color:var(--muted);font-weight:500">(detik)</span></label>
+            <input id="seconds" type="number" min="0" step="any" inputmode="decimal" placeholder="Contoh: 25" autocomplete="off" required>
+            <p class="hint">Hasil diperbarui otomatis saat waktu diubah.</p>
+            <div class="actions"><button class="btn" type="submit">Hitung berat pasir</button><button class="btn secondary" type="reset">Reset</button></div>
+            <div class="status" id="error" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
 
-  <label>Jumlah Mould</label>
-  <input type="number" id="mould" min="1" placeholder="Contoh: 100">
+      <section class="panel" aria-live="polite">
+        <div class="panel-head"><h2>Estimasi berat pasir</h2><p>Perhitungan berdasarkan kapasitas mixer Anda.</p></div>
+        <div class="panel-body">
+          <div class="result">
+            <div class="hero"><div class="hero-label">Berat pasir</div><div class="hero-value" id="grams">— <small>gram</small></div></div>
+            <div class="metric"><span>Dalam kilogram</span><strong id="kilograms">— kg</strong></div>
+            <div class="metric"><span>Durasi</span><strong id="duration">— detik</strong></div>
+            <div class="formula"><strong>Rumus perhitungan</strong><code>(12.500 gram ÷ 15 detik) × waktu</code><span>Kecepatan keluaran: <b>833,33 gram/detik</b></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="note">Hasil ini adalah estimasi dengan asumsi laju keluaran mixer konstan, yaitu 12.500 gram setiap 15 detik. Kondisi pasir dan mesin dapat memengaruhi berat aktual.</p>
+  </main>
+  <footer>FOUNDRY ENGINEERING TOOLS · Estimasi pemakaian pasir per pengisian cetakan.</footer>
+  <script>
+    const RATE_GRAMS_PER_SECOND = 12500 / 15;
+    const form = document.getElementById('sandForm');
+    const input = document.getElementById('seconds');
+    const error = document.getElementById('error');
+    const gramsOutput = document.getElementById('grams');
+    const kgOutput = document.getElementById('kilograms');
+    const durationOutput = document.getElementById('duration');
+    const format = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
 
-  <label>Fresh Sand per Mould (kg)</label>
-  <input type="number" id="sand" min="0" step="any" placeholder="Contoh: 5">
+    function calculate() {
+      const raw = input.value;
+      if (raw === '') {
+        gramsOutput.innerHTML = '— <small>gram</small>';
+        kgOutput.textContent = '— kg';
+        durationOutput.textContent = '— detik';
+        error.textContent = '';
+        return;
+      }
+      const seconds = Number(raw);
+      if (!Number.isFinite(seconds) || seconds < 0) {
+        error.textContent = 'Waktu harus berupa angka nol atau lebih.';
+        return;
+      }
+      error.textContent = '';
+      const grams = seconds * RATE_GRAMS_PER_SECOND;
+      gramsOutput.innerHTML = `${format.format(grams)} <small>gram</small>`;
+      kgOutput.textContent = `${format.format(grams / 1000)} kg`;
+      durationOutput.textContent = `${format.format(seconds)} detik`;
+    }
 
-  <button onclick="calculate()">Hitung Kebutuhan Pasir</button>
-
-  <div class="result" id="result">
-    <p>Total Fresh Sand:</p>
-    <div class="value" id="kgResult">0 kg</div>
-    <p id="tonResult">0 ton</p>
-  </div>
-</div>
-
-<script>
-function calculate() {
-  const mould = Number(document.getElementById("mould").value);
-  const sand = Number(document.getElementById("sand").value);
-
-  if (!Number.isInteger(mould) || mould <= 0 ||
-      document.getElementById("sand").value === "" ||
-      !Number.isFinite(sand) || sand < 0) {
-    alert("Masukkan jumlah mould dan kebutuhan pasir yang valid.");
-    return;
-  }
-
-  const totalSand = mould * sand;
-  const totalTon = totalSand / 1000;
-
-  document.getElementById("kgResult").innerText =
-    totalSand.toLocaleString("id-ID") + " kg";
-
-  document.getElementById("tonResult").innerText =
-    totalTon.toLocaleString("id-ID", {
-      maximumFractionDigits: 3
-    }) + " ton";
-
-  document.getElementById("result").style.display = "block";
-}
-</script>
-
+    input.addEventListener('input', calculate);
+    form.addEventListener('submit', event => { event.preventDefault(); calculate(); });
+    form.addEventListener('reset', () => {
+      setTimeout(() => {
+        gramsOutput.innerHTML = '— <small>gram</small>';
+        kgOutput.textContent = '— kg';
+        durationOutput.textContent = '— detik';
+        error.textContent = '';
+      }, 0);
+    });
+  </script>
 </body>
 </html>
